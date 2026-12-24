@@ -1,0 +1,28 @@
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Backup copies of source files
+*.before-*
+*.bak
+*.orig
+
+# Generated test/run output
+omniroute-*-report-*.json
+*.log
+
+# Scratch data files (scraped job data, draft prompts)
+touch*
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

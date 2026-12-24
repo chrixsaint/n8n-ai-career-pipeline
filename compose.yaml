@@ -1,0 +1,51 @@
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest
+    container_name: n8n
+    restart: unless-stopped
+
+    network_mode: host
+
+    environment:
+      - N8N_HOST=localhost
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      - NODE_ENV=production
+      - GENERIC_TIMEZONE=Europe/Bucharest
+      - TZ=Europe/Bucharest
+
+      - N8N_SSRF_PROTECTION_ENABLED=true
+      - N8N_SSRF_ALLOWED_HOSTNAMES=localhost,127.0.0.1
+      - N8N_SSRF_ALLOWED_IP_RANGES=127.0.0.1/32
+
+    volumes:
+      - n8n_data:/home/node/.n8n
+
+  omniroute:
+    image: diegosouzapw/omniroute:latest
+    container_name: omniroute
+    restart: unless-stopped
+    network_mode: host
+
+    environment:
+      - OMNIROUTE_MEMORY_MB=1024
+      - APP_LOG_TO_FILE=true
+      - INITIAL_PASSWORD=${OMNIROUTE_INITIAL_PASSWORD}
+      - JWT_SECRET=${OMNIROUTE_JWT_SECRET:?set OMNIROUTE_JWT_SECRET in .env}
+
+
+    volumes:
+      - omniroute_data:/app/data
+
+  phd-collector:
+    build:
+      context: ./phd-collector
+    container_name: phd-collector
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      ENABLE_EXTERNAL_APPLICATION_ENRICHMENT: "true"
+
+volumes:
+  n8n_data:
+  omniroute_data:

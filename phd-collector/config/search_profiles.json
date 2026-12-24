@@ -1,0 +1,41 @@
+{
+  "profiles": [
+    {
+      "id": "funded_biomedical_phd",
+      "name": "Funded Biomedical PhD",
+      "enabled": true,
+      "source": "EURAXESS",
+      "academic_level": ["PhD Positions"],
+      "researcher_profile": ["R1"],
+      "research_fields": [
+        "Biomaterial engineering",
+        "Biomedical engineering",
+        "Biochemistry"
+      ],
+
+      "countries": [],
+      "funding_mode": "broad_funded",
+
+      "keywords": [],
+      "max_results": 100
+    },
+    {
+      "id": "msca_biomedical_phd",
+      "name": "MSCA Biomedical PhD",
+      "enabled": true,
+      "source": "EURAXESS",
+      "academic_level": ["PhD Positions"],
+      "researcher_profile": ["R1"],
+      "research_fields": [
+        "Biomaterial engineering",
+        "Biomedical engineering"
+      ],
+
+      "countries": [],
+      "funding_mode": "MSCA",
+
+      "keywords": [],
+      "max_results": 100
+    }
+  ]
+}
