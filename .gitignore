@@ -26,3 +26,6 @@ touch*
 .idea/
 .DS_Store
 Thumbs.db
+
+# Private career briefs (contain personal contact details)
+portfolio-*.md
